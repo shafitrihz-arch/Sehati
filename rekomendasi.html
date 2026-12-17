@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEHATI | Rekomendasi Aktivitas</title>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="css/global.css">
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- REKOMENDASI CSS -->
+    <link rel="stylesheet" href="css/rekomendasi.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- GLOBAL JS -->
+    <script src="js/global.js" defer></script>
+
+</head>
+
+<body class="recommendation-body">
+
+    <!-- =================================
+         SIDEBAR SEHATI
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <a href="homepage.html" class="sidebar-logo">
+            <img src="assets/sihati.png" alt="SEHATI">
+        </a>
+
+        <nav class="sidebar-menu">
+
+            <a href="homepage.html" class="sidebar-link" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="my-habits.html" class="sidebar-link" title="My Habits">
+                <i class="fa-solid fa-bars"></i>
+            </a>
+
+            <a href="my-progress.html" class="sidebar-link" title="My Progress">
+                <i class="fa-solid fa-chart-simple"></i>
+            </a>
+
+            <a href="create-habit.html" class="sidebar-link" title="Create Habit">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="profile.html" class="sidebar-link" title="Profile">
+            <i class="fa-solid fa-user"></i>
+        </a>
+
+        <a href="settings.html" class="sidebar-settings" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+
+    </aside>
+
+
+    <!-- =================================
+         REKOMENDASI CONTENT
+    ================================== -->
+
+    <main class="recommendation-main">
+
+        <!-- HEADER -->
+
+        <header class="recommendation-header">
+
+            <div class="recommendation-heading">
+                <span class="recommendation-heading-icon">
+                    <i class="fa-solid fa-sparkles"></i>
+                </span>
+
+                <div>
+                    <h1>Rekomendasi Aktivitas</h1>
+                    <p>
+                        Temukan kebiasaan baik untuk hidup yang lebih sehat!
+                    </p>
+                </div>
+            </div>
+
+            <!-- GLOBAL HEADER ACTIONS -->
+
+            <div class="global-header-actions">
+
+                <button type="button" class="global-header-icon" id="notificationButton" aria-label="Notifikasi"
+                    title="Notifikasi">
+
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <button type="button" class="global-header-icon" id="searchButton" aria-label="Pencarian"
+                    title="Pencarian">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <div class="global-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <time id="globalDate"></time>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- INTRODUKSI -->
+
+        <section class="recommendation-intro">
+
+            <div class="recommendation-intro-text">
+                <span class="recommendation-label">
+                    YOUR HEALTHY JOURNEY
+                </span>
+
+                <h2>Mulai dari Kebiasaan Kecil!</h2>
+
+                <p>
+                    Pilih aktivitas yang ingin kamu bangun.
+                    Tidak perlu terburu-buru, setiap langkah kecil
+                    adalah kemajuan untuk dirimu.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- KATALOG AKTIVITAS -->
+
+        <section class="recommendation-catalog">
+
+            <div class="catalog-heading">
+
+                <div class="catalog-title">
+                    <i class="fa-solid fa-border-all"></i>
+
+                    <h2>Katalog Aktivitas</h2>
+                </div>
+
+                <span class="catalog-total">
+                    19 pilihan kebiasaan
+                </span>
+
+            </div>
+
+
+            <div class="catalog-grid">
+
+
+                <!-- =================================
+                     KATEGORI KESEHATAN
+                ================================== -->
+
+                <article class="catalog-card">
+
+                    <div class="catalog-card-header kesehatan">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h3>Kesehatan</h3>
+                    </div>
+
+                    <div class="catalog-table">
+
+                        <div class="catalog-table-heading">
+                            <span>Aktivitas</span>
+                            <span>Cara mencatat</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Minum Air Putih</span>
+                            <span>Jumlah air (L)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Sarapan</span>
+                            <span>Status sarapan</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Makan Buah</span>
+                            <span>Status makan buah</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Makan Sumber Lemak</span>
+                            <span>Status makan</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Makan Sumber Protein</span>
+                            <span>Status makan - catatan opsional</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Makan Sumber Karbohidrat</span>
+                            <span>Status makan - catatan opsional</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================
+                     KATEGORI OLAHRAGA
+                ================================== -->
+
+                <article class="catalog-card">
+
+                    <div class="catalog-card-header olahraga">
+                        <i class="fa-solid fa-person-running"></i>
+                        <h3>Olahraga</h3>
+                    </div>
+
+                    <div class="catalog-table">
+
+                        <div class="catalog-table-heading">
+                            <span>Aktivitas</span>
+                            <span>Cara mencatat</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Jalan Santai</span>
+                            <span>Langkah dan durasi (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Lari Ringan</span>
+                            <span>Langkah dan durasi (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Bersepeda</span>
+                            <span>Jarak (km) dan durasi (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Senam</span>
+                            <span>Durasi (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Latihan Kekuatan</span>
+                            <span>Durasi (menit)</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================
+                     KATEGORI TIDUR
+                ================================== -->
+
+                <article class="catalog-card">
+
+                    <div class="catalog-card-header tidur">
+                        <i class="fa-solid fa-moon"></i>
+                        <h3>Tidur</h3>
+                    </div>
+
+                    <div class="catalog-table">
+
+                        <div class="catalog-table-heading">
+                            <span>Aktivitas</span>
+                            <span>Cara mencatat</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Jeda Layar sebelum tidur</span>
+                            <span>Durasi jeda layar (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Tidur sesuai jadwal</span>
+                            <span>Kesesuaian jam tidur</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Rapikan Kamar Sebelum Tidur</span>
+                            <span>Status merapikan kamar</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Catat Durasi Tidur</span>
+                            <span>Jam tidur dan jam bangun</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =================================
+                     KATEGORI LAINNYA
+                ================================== -->
+
+                <article class="catalog-card">
+
+                    <div class="catalog-card-header lainnya">
+                        <i class="fa-solid fa-star"></i>
+                        <h3>Lainnya</h3>
+                    </div>
+
+                    <div class="catalog-table">
+
+                        <div class="catalog-table-heading">
+                            <span>Aktivitas</span>
+                            <span>Cara mencatat</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Membaca</span>
+                            <span>Durasi membaca (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Istirahat Sejenak</span>
+                            <span>Durasi istirahat (menit)</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Isi Jurnal Harian</span>
+                            <span>Status isi jurnal</span>
+                        </div>
+
+                        <div class="catalog-row">
+                            <span>Luangkan Waktu untuk Hobi</span>
+                            <span>Status melakukan hobi</span>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- MOTIVASI -->
+
+        <section class="recommendation-footer">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <p>
+                Tidak harus sempurna setiap hari.
+                Yang terpenting adalah terus mencoba dan konsisten.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

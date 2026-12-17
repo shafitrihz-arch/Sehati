@@ -1,0 +1,88 @@
+/* =========================================================
+   SEHATI | DARK MODE (Homepage, My Habits, My Progress, Create Habit)
+   Muat SETELAH css halaman masing-masing, contoh:
+   <link rel="stylesheet" href="css/dark-mode.css">
+   (Halaman Profil sudah punya warna gelap sendiri di profile.css)
+   ========================================================= */
+
+html[data-theme="dark"] body { background: #22101a; }
+body { transition: background-color .5s ease; }
+
+/* ---------- Variabel warna per halaman ---------- */
+html[data-theme="dark"] .homepage-content {
+    --hp-ink: #fbe3ee; --hp-soft: #d9a3bd; --hp-rose: #ee86b4; --hp-pink: #f06cb8; --hp-track: #5a2842;
+    --hp-card: linear-gradient(160deg, #3d1d2f, #321829);
+    --hp-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+html[data-theme="dark"] .mh-body {
+    --mh-ink: #fbe3ee; --mh-soft: #d9a3bd; --mh-rose: #ee86b4; --mh-pink: #f06cb8; --mh-light: #5a2842; --mh-track: #4d2139; --mh-white: #2c1423;
+    --mh-card: linear-gradient(160deg, #3d1d2f, #321829);
+    --mh-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+html[data-theme="dark"] .progress-body {
+    --mp-ink: #fbe3ee; --mp-ink-soft: #d9a3bd; --mp-rose: #ee86b4; --mp-pink: #f06cb8; --mp-pink-light: #f58ac8; --mp-tile: #4d2139;
+    --mp-card: #35192a;
+    --mp-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+html[data-theme="dark"] .create-page {
+    --cr-ink: #fbe3ee; --cr-soft: #d9a3bd; --cr-rose: #ee86b4; --cr-pink: #f06cb8; --cr-light: #5a2842; --cr-track: #5a2842; --cr-field: #2c1423;
+    --cr-card: linear-gradient(160deg, #3d1d2f, #321829);
+    --cr-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+/* ---------- Homepage: warna yang tertulis langsung ---------- */
+html[data-theme="dark"] .progress-ring::before,
+html[data-theme="dark"] .schedule-dot,
+html[data-theme="dark"] .schedule-item.is-upcoming .schedule-dot { background-color: #3d1d2f; border-color: #3d1d2f; }
+html[data-theme="dark"] .schedule-item.is-upcoming .schedule-dot { border-color: var(--hp-rose); }
+html[data-theme="dark"] .schedule-dot { background: var(--hp-rose); }
+html[data-theme="dark"] .goal-icon, html[data-theme="dark"] .schedule-form input { background: #2c1423; color: var(--hp-ink); }
+html[data-theme="dark"] .streak-card { background: linear-gradient(100deg, #5a2842, #35192a 60%); }
+html[data-theme="dark"] .activity-item { background: linear-gradient(135deg, #6a2f4d, #4d2139); }
+html[data-theme="dark"] .activity-info p, html[data-theme="dark"] .activity-info h3 { color: #fbe3ee; }
+html[data-theme="dark"] .catalog-modal { background: linear-gradient(160deg, #3d1d2f, #2c1423); color: #fbe3ee; }
+html[data-theme="dark"] .catalog-section { background: #2c1423; }
+html[data-theme="dark"] .catalog-section h3 { background: #5a2842; }
+html[data-theme="dark"] .catalog-header h2, html[data-theme="dark"] .catalog-header > i, html[data-theme="dark"] .catalog-row.is-head { color: #ee86b4; }
+html[data-theme="dark"] .catalog-header .catalog-count { color: #d9a3bd; border-color: #fbe3ee; }
+
+/* ---------- My Habits ---------- */
+html[data-theme="dark"] .mh-cincin::before { background: #3d1d2f; }
+html[data-theme="dark"] .mh-dialog { background: #35192a; }
+html[data-theme="dark"] .mh-field input, html[data-theme="dark"] .mh-field select { background: #2c1423; }
+html[data-theme="dark"] .mh-kal-hari.is-full { background: #8a3a63; color: #fff; }
+html[data-theme="dark"] .mh-kal-hari.is-today { background: var(--mh-rose); color: #2c1423; }
+html[data-theme="dark"] .mh-kat__baris:not(.is-head):hover, html[data-theme="dark"] .mh-item:hover { background: #3d1d2f; }
+html[data-theme="dark"] .mh-tombol--utama { color: var(--mh-rose); }
+html[data-theme="dark"] .mh-tab__btn.is-active, html[data-theme="dark"] .mh-chip.is-active { color: #2c1423; }
+html[data-theme="dark"] .mh-dialog .mh-tombol--utama { color: #2c1423; }
+html[data-theme="dark"] .mh-toast { background: #ee86b4; color: #2c1423; }
+
+/* ---------- My Progress ---------- */
+html[data-theme="dark"] .progress-note-card { background: #2c1423; border-color: #ee86b4; }
+html[data-theme="dark"] .progress-note-card textarea::placeholder { color: #d9a3bd; }
+html[data-theme="dark"] .progress-motivation-card { background: linear-gradient(100deg, #5a2842, #35192a 75%); }
+html[data-theme="dark"] .motivation-text h2, html[data-theme="dark"] .motivation-text p { color: #fbe3ee; }
+html[data-theme="dark"] .calendar-day:hover .calendar-date { background: #5a2842; }
+html[data-theme="dark"] .water-segment { background: #2c1423; }
+html[data-theme="dark"] .water-progress-icon { background: #2c1423; }
+html[data-theme="dark"] #waterProgressText, html[data-theme="dark"] .note-chip { background: #5a2842; }
+html[data-theme="dark"] .streak-day i { background: #4d2139; }
+html[data-theme="dark"] .weekly-trend-chart text { fill: #d9a3bd; }
+html[data-theme="dark"] .weekly-trend-chart line[stroke] { stroke: #5a2842; }
+html[data-theme="dark"] .mp-toast { background: #ee86b4; color: #2c1423; }
+
+/* ---------- Create Habit ---------- */
+html[data-theme="dark"] .create-dialog { background: #35192a; }
+html[data-theme="dark"] .create-preview-row.is-done { background: #4d2139; }
+html[data-theme="dark"] .create-item { background: rgba(44, 20, 35, .75); }
+html[data-theme="dark"] .create-item.is-editing { background: #4d2139; }
+html[data-theme="dark"] .create-category-box { border-color: #ee86b4; }
+html[data-theme="dark"] .create-category input:checked + .create-category-box { color: #fbe3ee; }
+html[data-theme="dark"] .create-frequencies input:checked + span, html[data-theme="dark"] .create-day input:checked + span { color: #2c1423; }
+html[data-theme="dark"] .create-form-actions [type="submit"], html[data-theme="dark"] .create-dialog .button { color: #2c1423; }
+html[data-theme="dark"] .create-toast { background: #ee86b4; color: #2c1423; }
+html[data-theme="dark"] .create-toast button { color: #5a1633; }
+
+/* ---------- Toast homepage ---------- */
+html[data-theme="dark"] .hp-toast { background: #ee86b4; color: #2c1423; }

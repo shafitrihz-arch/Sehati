@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SEHATI | Create Habit</title>
+
+  <!-- GLOBAL CSS -->
+  <link rel="stylesheet" href="css/global.css">
+
+  <!-- CREATE HABIT CSS -->
+  <link rel="stylesheet" href="css/create-habit.css">
+
+  <!-- SIDEBAR CSS -->
+  <link rel="stylesheet" href="css/sidebar.css">
+
+  <!-- FONT AWESOME ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script src="js/global.js" defer></script>
+  <script src="js/create-habit.js" defer></script>
+
+  <script src="js/theme.js"></script> <!-- tanpa defer -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/homepage.css"> <!-- css halaman masing-masing -->
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/dark-mode.css"> <!-- paling akhir; tidak perlu di profile.html -->
+</head>
+
+<body class="app-page create-page">
+
+  <!-- SIDEBAR SEHATI -->
+  <aside class="sidebar">
+
+    <!-- LOGO MASKOT -->
+    <a href="homepage.html" class="sidebar-logo">
+      <img src="assets/sihati.png" alt="SEHATI">
+    </a>
+
+    <!-- NAVIGASI -->
+    <nav class="sidebar-menu">
+
+      <a href="homepage.html" class="sidebar-link" title="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+
+      <a href="my-habits.html" class="sidebar-link" title="My Habits">
+        <i class="fa-solid fa-bars"></i>
+      </a>
+
+      <a href="my-progress.html" class="sidebar-link" title="My Progress">
+        <i class="fa-solid fa-chart-simple"></i>
+      </a>
+
+      <a href="create-habit.html" class="sidebar-link active" title="Create Habit" aria-current="page">
+        <i class="fa-solid fa-plus"></i>
+      </a>
+
+    </nav>
+
+    <!-- PEMISAH -->
+    <div class="sidebar-divider"></div>
+
+    <!-- PROFILE -->
+    <a href="profile.html" class="sidebar-link" title="Profile">
+      <i class="fa-solid fa-user"></i>
+    </a>
+
+    <a href="settings.html" class="sidebar-settings" title="Settings">
+      <i class="fa-solid fa-gear"></i>
+    </a>
+
+  </aside>
+
+  <main class="create-workspace" data-create-page id="atas" tabindex="-1">
+    <header class="create-header">
+      <div class="create-welcome">
+        <div class="create-avatar">
+          <img src="assets/profile.png" alt="Foto Profil" width="135" height="135" data-user-photo>
+        </div>
+        <div class="create-title">
+          <h1>Create Habit</h1>
+          <p>Pilih kebiasaan dan atur cara mencatatnya</p>
+        </div>
+      </div>
+      <div class="global-header-actions create-header-actions">
+        <button type="button" class="global-header-icon" id="notificationButton" aria-label="Notifikasi"
+          title="Notifikasi">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+
+        <button type="button" class="global-header-icon" id="searchButton" aria-label="Pencarian" title="Pencarian">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <div class="global-date">
+          <i class="fa-regular fa-calendar"></i>
+          <time id="globalDate"></time>
+        </div>
+      </div>
+    </header>
+
+    <p class="message" data-storage-message role="alert" hidden></p>
+    <div class="create-grid">
+      <section class="create-card create-form-card" aria-labelledby="create-form-title">
+        <h2 id="create-form-title" tabindex="-1">Tambah Kebiasaan Baru</h2>
+        <form data-create-form>
+          <div class="create-field">
+            <label for="create-name"><span data-create-icon="pen" aria-hidden="true"></span> Nama Kebiasaan</label>
+            <input id="create-name" name="name" maxlength="60" placeholder="Contoh: Minum Vitamin" required>
+          </div>
+          <fieldset class="create-field">
+            <legend>Kategori</legend>
+            <div class="create-categories" data-create-categories></div>
+          </fieldset>
+          <fieldset class="create-field">
+            <legend><span data-create-icon="target" aria-hidden="true"></span> Target</legend>
+            <input type="hidden" name="kind" value="measured">
+            <div class="create-target" data-target-fields>
+              <select name="targetType" aria-label="Jenis target">
+                <option value="" disabled selected>Pilih Jenis Target</option>
+                <option value="frequency">Frekuensi</option>
+                <option value="volume">Volume</option>
+                <option value="duration">Durasi</option>
+                <option value="steps">Langkah</option>
+                <option value="distance">Jarak</option>
+              </select>
+              <input name="amount" type="number" min="0.01" step="any" value="1" aria-label="Jumlah target" required>
+              <select name="unit" aria-label="Satuan target"></select>
+            </div>
+            <p class="create-target-summary" data-special-target hidden></p>
+          </fieldset>
+          <fieldset class="create-field">
+            <legend><span data-create-icon="calendar" aria-hidden="true"></span> Jadwal / Frekuensi</legend>
+            <div class="create-frequencies">
+              <label><input type="radio" name="frequency" value="daily" checked><span>Setiap Hari</span></label>
+              <label><input type="radio" name="frequency" value="weekdays"><span>Hari Tertentu</span></label>
+              <label><input type="radio" name="frequency" value="interval"><span>Custom</span></label>
+            </div>
+            <div class="create-days" data-create-days aria-label="Hari pelaksanaan" hidden></div>
+            <label class="create-interval" data-create-interval hidden>Ulangi setiap <input name="interval"
+                type="number" min="2" max="365" value="2" disabled required> hari</label>
+          </fieldset>
+          <fieldset class="create-field create-reminder">
+            <legend><span data-create-icon="bell" aria-hidden="true"></span> Pengingat</legend>
+            <label class="create-toggle"><input name="reminder" type="checkbox" role="switch"
+                aria-label="Aktifkan pengingat" checked><span aria-hidden="true"></span></label>
+            <input name="time" type="time" value="07:00" aria-label="Jam pengingat" required>
+          </fieldset>
+          <p class="create-status" data-create-feedback role="status"></p>
+          <div class="create-form-actions">
+            <button type="button" data-create-cancel>Batal</button>
+            <button type="submit">Simpan Perubahan</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="create-right">
+        <section class="create-card create-preview" aria-labelledby="create-preview-title">
+          <h2 id="create-preview-title">Pratinjau Kebiasaan</h2>
+          <div class="create-preview-row">
+            <span class="create-item-icon" data-preview-icon aria-hidden="true"></span>
+            <div><strong data-preview-name>Minum Vitamin</strong>
+              <p data-preview-description>1 kali per hari</p>
+            </div>
+            <input type="checkbox" class="create-preview-check" data-preview-check
+              aria-label="Tandai pratinjau selesai">
+          </div>
+          <div class="create-preview-times" data-preview-times hidden>
+            <label>Jam tidur <input type="time" data-bedtime></label>
+            <label>Jam bangun <input type="time" data-waketime></label>
+            <output data-preview-duration></output>
+          </div>
+          <label class="create-preview-note" data-preview-note hidden>Catatan makanan (opsional)
+            <input type="text" maxlength="120" placeholder="Contoh: telur dan tempe">
+          </label>
+          <p class="create-preview-hint" data-preview-hint>Coba centang untuk melihat tampilan saat selesai.</p>
+        </section>
+        <section class="create-card create-owned" aria-labelledby="create-owned-title">
+          <div class="create-owned-heading">
+            <h2 id="create-owned-title" tabindex="-1">Kebiasaan Milikmu</h2>
+            <span data-create-count></span>
+          </div>
+          <label class="create-search-label" hidden>Cari kebiasaan <input type="search" data-create-search
+              placeholder="Masukkan nama kebiasaan"></label>
+          <ul class="create-items" id="create-items" data-create-items></ul>
+          <button type="button" class="create-items-more" data-create-items-more aria-controls="create-items"
+            aria-expanded="false" hidden>Lihat semua</button>
+        </section>
+      </div>
+    </div>
+    <dialog class="create-dialog" data-reminder-dialog aria-labelledby="create-reminders-title">
+      <h2 id="create-reminders-title">Pengingat Hari Ini</h2>
+      <ul data-create-reminders></ul>
+      <form method="dialog"><button type="submit" class="button">Tutup</button></form>
+    </dialog>
+  </main>
+
+</body>
+
+</html>

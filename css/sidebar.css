@@ -1,0 +1,198 @@
+
+/* =========================
+   SEHATI SIDEBAR
+========================= */
+
+.sidebar {
+    position: fixed;
+    top: 20px;
+    left: 15px;
+    bottom: 20px;
+
+    width: 56px;
+
+    background: #641C35;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 12px 0;
+    z-index: 100;
+}
+
+/* =========================
+   LOGO MASKOT
+========================= */
+
+.sidebar-logo {
+    width: 42px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 15px;
+}
+
+.sidebar-logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* =========================
+   MENU NAVIGASI
+========================= */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* =========================
+   TOMBOL IKON
+========================= */
+
+.sidebar-link,
+.sidebar-settings {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #D98AA5;
+    text-decoration: none;
+
+    border-radius: 50%;
+    transition: all 0.25s ease;
+}
+
+/* FONT AWESOME */
+
+.sidebar-link i,
+.sidebar-settings i {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* =========================
+   MENU AKTIF
+========================= */
+
+.sidebar-link.active {
+    background: #F8E9E9;
+    color: #641C35;
+}
+
+/* =========================
+   HOVER EFFECT
+========================= */
+
+.sidebar-link:hover,
+.sidebar-settings:hover {
+    background: #A83F68;
+    color: #FFFFFF;
+}
+
+/* =========================
+   GARIS PEMISAH
+========================= */
+
+.sidebar-divider {
+    width: 34px;
+    height: 1px;
+
+    background: #E8B9C9;
+    margin: 14px 0;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.sidebar > .sidebar-link[title="Profile"] {
+    margin-top: 0;
+}
+
+/* =========================
+   SETTINGS
+========================= */
+
+.sidebar-settings {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #D98AA5;
+    text-decoration: none;
+    border-radius: 50%;
+
+    margin-top: auto;
+    transition: all 0.25s ease;
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media (max-width: 600px) {
+
+    .sidebar {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+
+        width: auto;
+        height: 62px;
+
+        flex-direction: row;
+        justify-content: space-around;
+
+        padding: 5px 8px;
+        border-radius: 18px;
+    }
+
+    .sidebar-logo {
+        width: 35px;
+        height: 42px;
+        margin: 0;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        gap: 4px;
+    }
+
+    .sidebar-divider {
+        width: 1px;
+        height: 28px;
+        margin: 0 4px;
+    }
+
+    .sidebar-settings {
+        margin-top: 0;
+    }
+
+    .sidebar-link,
+    .sidebar-settings {
+        width: 34px;
+        height: 34px;
+    }
+
+    .sidebar-link i,
+    .sidebar-settings i {
+        font-size: 17px;
+    }
+}

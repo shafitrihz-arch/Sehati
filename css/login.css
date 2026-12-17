@@ -1,0 +1,231 @@
+/* =========================
+   LOGIN PAGE SEHATI
+========================= */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: var(--background);
+}
+
+/* BAGIAN KIRI */
+
+.login-illustration {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #D65B9C, #F1A6D0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.login-ground {
+    position: absolute;
+    bottom: -90px;
+    left: -10%;
+    width: 120%;
+    height: 250px;
+    background: #A83F68;
+    border-radius: 50% 50% 0 0;
+    z-index: 1;
+}
+
+
+/* BAYANGAN DI BAWAH MASKOT */
+
+.login-illustration::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 35px;
+    background: rgba(75, 20, 45, 0.45);
+    border-radius: 50%;
+    filter: blur(18px);
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.login-mascot {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* BLUR PINK DI BELAKANG MASKOT */
+
+.mascot-blur {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #A83F68;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.65;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+/* BAGIAN KANAN */
+
+.login-form-section {
+    position: relative;
+    min-height: 100vh;
+    background: #FAF7F2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    overflow: hidden;
+}
+
+.login-form {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-form h1 {
+    color: #743F50;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+
+/* INPUT */
+
+.login-form input {
+    width: 100%;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    border: 2px solid #A83F68;
+    border-radius: 12px;
+    background: transparent;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.login-form input:focus {
+    border-color: #D65B9C;
+}
+
+/* TOMBOL */
+
+.login-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 12px;
+    background: #A83F68;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #743F50;
+}
+
+/* SIGN UP */
+
+.signup-link {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #956777;
+}
+
+.signup-link a {
+    color: #743F50;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* DEKORASI */
+
+.login-decoration {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.form-circle-top {
+    width: 120px;
+    height: 120px;
+    background: #D65B9C;
+    top: -60px;
+    right: 15%;
+}
+
+.form-circle-bottom {
+    width: 100px;
+    height: 100px;
+    background: #743F50;
+    bottom: -50px;
+    left: 15%;
+}
+
+/* BLUR PINK BAGIAN KANAN */
+
+.form-blur {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: #D65B9C;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* RESPONSIVE LOGIN */
+
+@media (max-width: 768px) {
+
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-illustration {
+        min-height: 40vh;
+    }
+
+    .login-mascot {
+        width: 65%;
+        max-width: 260px;
+    }
+
+    .login-ground {
+        height: 100px;
+        bottom: -50px;
+    }
+
+    .login-form-section {
+        min-height: 60vh;
+        padding: 35px 25px;
+    }
+
+    .login-form h1 {
+        font-size: 27px;
+    }
+
+}

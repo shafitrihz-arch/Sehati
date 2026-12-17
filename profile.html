@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEHATI | Profile</title>
+
+    <!-- AUTENTIKASI -->
+    <script src="js/auth.js"></script>
+    <script>
+        if (!SehatiAuth.requireLogin()) {
+            // Pengguna belum login akan diarahkan ke login.
+        }
+    </script>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="css/global.css">
+
+    <!-- PROFILE CSS -->
+    <link rel="stylesheet" href="css/profile.css">
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="js/theme.js"></script>
+
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+
+<body>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/global.js" defer></script>
+    <script src="js/profile.js" defer></script>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="homepage.html" class="sidebar-logo">
+            <img src="assets/sihati.png" alt="SEHATI">
+        </a>
+
+        <nav class="sidebar-menu">
+
+            <a href="homepage.html" class="sidebar-link" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="my-habits.html" class="sidebar-link" title="My Habits">
+                <i class="fa-solid fa-bars"></i>
+            </a>
+
+            <a href="my-progress.html" class="sidebar-link" title="My Progress">
+                <i class="fa-solid fa-chart-simple"></i>
+            </a>
+
+            <a href="create-habit.html" class="sidebar-link" title="Create Habit">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="profile.html" class="sidebar-link active" title="Profile" aria-current="page">
+            <i class="fa-solid fa-user"></i>
+        </a>
+
+        <a href="settings.html" class="sidebar-settings" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+
+    </aside>
+
+    <!-- PROFILE CONTENT -->
+    <main class="profile-content">
+
+        <!-- HEADER -->
+        <header class="profile-header">
+
+            <div class="profile-heading">
+                <h1>Profil Saya</h1>
+                <p>Kelola informasi dan preferensimu di SEHATI.</p>
+            </div>
+
+            <div class="profile-header-actions">
+
+                <button type="button" class="profile-header-icon" title="Notifikasi">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <button type="button" class="profile-header-icon" title="Pencarian">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <div class="profile-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="profileCurrentDate"></span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PROFIL UTAMA -->
+        <section class="profile-hero">
+
+            <div class="profile-photo-wrapper">
+
+                <img src="assets/profile.png" alt="Foto Profil" class="profile-photo" id="profilePhoto">
+
+                <button type="button" class="profile-photo-edit" id="changePhotoButton" title="Ganti Foto Profil">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                </button>
+
+                <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+
+            </div>
+
+            <div class="profile-main-info">
+
+                <h2 id="profileDisplayName">Pengguna</h2>
+
+                <p id="profileDisplayEmail">
+                    Email kamu
+                </p>
+
+                <button type="button" class="profile-edit-button" id="editProfileButton">
+
+                    <i class="fa-solid fa-pen"></i>
+                    Edit Profil
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMASI AKUN -->
+        <section class="profile-card account-card">
+
+            <h2>Informasi Akun</h2>
+
+            <div class="account-list">
+
+                <div class="account-item">
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <span>Nama</span>
+
+                    <strong id="accountName">Pengguna</strong>
+
+                </div>
+
+                <div class="account-item">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span>Tanggal Bergabung</span>
+
+                    <strong id="accountJoinDate"></strong>
+
+                </div>
+
+                <div class="account-item">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <span>Email</span>
+
+                    <strong id="accountEmail">Email kamu</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PREFERENSI -->
+        <section class="profile-card preferences-card">
+
+            <h2>Preferensi</h2>
+
+            <!-- NOTIFIKASI -->
+            <div class="preference-item">
+
+                <div class="preference-icon">
+                    <i class="fa-regular fa-bell"></i>
+                </div>
+
+                <div class="preference-info">
+
+                    <h3>Notifikasi Pengingat</h3>
+
+                    <p>
+                        Dapatkan pengingat untuk kebiasaanmu.
+                    </p>
+
+                </div>
+
+                <label class="toggle-switch">
+
+                    <input type="checkbox" id="reminderToggle" checked>
+
+                    <span class="toggle-slider"></span>
+
+                </label>
+
+            </div>
+
+            <!-- DARK MODE -->
+            <div class="preference-item">
+
+                <div class="preference-icon">
+                    <i class="fa-regular fa-moon"></i>
+                </div>
+
+                <div class="preference-info">
+
+                    <h3>Mode Gelap</h3>
+
+                    <p>
+                        Ubah tampilan ke mode gelap.
+                    </p>
+
+                </div>
+
+                <label class="toggle-switch">
+
+                    <input type="checkbox" id="darkModeToggle">
+
+                    <span class="toggle-slider"></span>
+
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- LOGOUT -->
+        <section class="profile-logout">
+
+            <button type="button" class="profile-logout-button" id="logoutButton">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Keluar
+
+            </button>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | SEHATI</title>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="css/global.css">
+
+    <!-- Signup PAGE CSS -->
+    <link rel="stylesheet" href="css/signup.css">
+
+</head>
+
+<body>
+
+    <script src="js/auth.js" defer></script>
+    <script src="js/signup.js" defer></script>
+
+    <main class="signup-page">
+
+        <!-- BAGIAN KIRI: MASKOT -->
+        <section class="signup-illustration">
+
+            <div class="signup-ground"></div>
+
+            <img src="assets/mata.png" alt="Maskot SEHATI" class="signup-mascot">
+
+        </section>
+
+
+        <!-- BAGIAN KANAN: FORM SIGN UP -->
+        <section class="signup-form-section">
+
+            <!-- DEKORASI -->
+            <div class="signup-decoration signup-circle-top"></div>
+            <div class="signup-decoration signup-circle-bottom"></div>
+
+
+            <div class="signup-form">
+
+                <h1>Hai, cantik!</h1>
+
+                <p class="signup-description">
+                    Mulai perjalanan sehatmu dan bangun
+                    kebiasaan baik bersama SEHATI.
+                </p>
+
+
+                <form id="signupForm">
+
+                    <!-- NAMA -->
+                    <label for="signupName">Nama Lengkap</label>
+
+                    <input type="text" id="signupName" placeholder="Masukkan nama lengkap" required>
+
+
+                    <!-- EMAIL -->
+                    <label for="signupEmail">Email</label>
+
+                    <input type="email" id="signupEmail" placeholder="Masukkan email" required>
+
+
+                    <!-- PASSWORD -->
+                    <label for="signupPassword">Kata Sandi</label>
+
+                    <input type="password" id="signupPassword" placeholder="Buat kata sandi" required>
+
+
+                    <!-- KONFIRMASI PASSWORD -->
+                    <label for="confirmPassword">Konfirmasi Kata Sandi</label>
+
+                    <input type="password" id="confirmPassword" placeholder="Ulangi kata sandi" required>
+
+
+                    <div class="signup-social">
+
+                        <button type="button" class="social-facebook">
+                            f &nbsp; Facebook
+                        </button>
+
+                        <button type="button" class="social-google">
+                            G &nbsp; Google
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- TOMBOL -->
+                    <button type="submit" class="signup-button">
+                        Sign Up
+                    </button>
+
+                </form>
+
+
+                <!-- LINK LOGIN -->
+                <p class="signin-link">
+                    Sudah punya akun?
+                    <a href="login.html">Sign In</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

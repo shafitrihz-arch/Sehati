@@ -1,0 +1,181 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #B77F8C;
+    --pink: #D65B9C;
+    --dark: #743F50;
+    --background: #F3E8E5;
+    --white: #FFFFFF;
+    --text: #4D2635;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+}
+
+
+
+/* =========================================
+   SEHATI - GLOBAL HEADER
+   Ukuran compact, tidak mengubah layout halaman
+========================================= */
+
+/* Container: mengikuti pengaturan layout halaman */
+.global-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Ikon notifikasi dan pencarian */
+.global-header-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    flex: 0 0 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    background: #B03A62;
+    color: #FFFFFF;
+
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(90, 26, 46, 0.18);
+    transition: 0.2s ease;
+}
+
+/* Ikon notifikasi */
+.global-header-icon:first-child {
+    background: #F3D3E1;
+    color: #B03A62;
+    border: 2px solid #B03A62;
+}
+
+/* Hover */
+.global-header-icon:hover {
+    transform: translateY(-2px);
+}
+
+/* Tanggal */
+.global-date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: auto;
+    min-width: 0;
+    height: 44px;
+    padding: 0 18px;
+
+    border-radius: 24px;
+    background: #B03A62;
+    color: #FFFFFF;
+
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    box-shadow: 0 3px 8px rgba(90, 26, 46, 0.18);
+}
+
+.global-date i {
+    font-size: 18px;
+}
+
+/* Layar kecil */
+@media (max-width: 768px) {
+    .global-header-actions {
+        gap: 9px;
+    }
+
+    .global-header-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        flex-basis: 36px;
+        font-size: 16px;
+    }
+
+    .global-date {
+        height: 38px;
+        padding: 0 12px;
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    .global-date i {
+        font-size: 15px;
+    }
+}
+
+/* PESAN INLINE */
+.auth-message {
+    display: block;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: auth-rise 0.3s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.auth-message[hidden] { display: none; }
+.auth-message.is-error   { background: #fde8ec; color: #a3193f; border: 1px solid #e9a7b6; }
+.auth-message.is-success { background: #e6f4ec; color: #2f7a55; border: 1px solid #a9d6bd; }
+.auth-message.is-info    { background: #f8e1ea; color: #8e2a4d; border: 1px solid #e6b3c6; }
+
+/* TOMBOL LIHAT KATA SANDI */
+.password-wrap { position: relative; display: block; width: 100%; }
+.password-wrap input { width: 100%; padding-right: 48px; }
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #b03a62;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.password-toggle:hover { background: rgba(176, 58, 98, 0.12); }
+.password-toggle:focus-visible { outline: 2px solid #b03a62; outline-offset: 2px; }
+
+/* INPUT BERMASALAH & FORM GOYANG */
+input.is-invalid {
+    border-color: #a3193f !important;
+    box-shadow: 0 0 0 3px rgba(163, 25, 63, 0.15) !important;
+}
+form.is-shake { animation: auth-shake 0.4s ease; }
+button[disabled] { opacity: 0.7; cursor: wait; }
+
+@keyframes auth-rise {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes auth-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}

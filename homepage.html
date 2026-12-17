@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEHATI | Homepage</title>
+
+    <script src="js/auth.js"></script>
+    <script>SehatiAuth.requireLogin();</script>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="css/global.css">
+
+    <!-- HOMEPAGE CSS -->
+    <link rel="stylesheet" href="css/homepage.css">
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- FONT AWESOME ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <script src="js/theme.js"></script> <!-- tanpa defer -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/homepage.css"> <!-- css halaman masing-masing -->
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dark-mode.css"> <!-- paling akhir; tidak perlu di profile.html -->
+</head>
+
+<body>
+    <script src="js/global.js" defer></script>
+    <script src="js/homepage.js" defer></script>
+
+    <!-- SIDEBAR SEHATI -->
+    <aside class="sidebar">
+
+        <!-- LOGO MASKOT -->
+        <a href="homepage.html" class="sidebar-logo">
+            <img src="assets/sihati.png" alt="SEHATI">
+        </a>
+
+        <!-- NAVIGASI -->
+        <nav class="sidebar-menu">
+
+            <a href="homepage.html" class="sidebar-link active" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="my-habits.html" class="sidebar-link" title="My Habits">
+                <i class="fa-solid fa-bars"></i>
+            </a>
+
+            <a href="my-progress.html" class="sidebar-link" title="My Progress">
+                <i class="fa-solid fa-chart-simple"></i>
+            </a>
+
+            <a href="create-habit.html" class="sidebar-link" title="Create Habit">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+
+
+
+        </nav>
+
+        <!-- PEMISAH -->
+        <div class="sidebar-divider"></div>
+
+        <!-- PROFILE -->
+        <a href="profile.html" class="sidebar-link" title="Profile">
+            <i class="fa-solid fa-user"></i>
+        </a>
+
+        <a href="settings.html" class="sidebar-settings" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+
+    </aside>
+
+
+    <!-- =================================
+     HOMEPAGE CONTENT
+================================= -->
+
+    <main class="homepage-content">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <!-- SAPAAN DAN PROFIL -->
+            <div class="header-welcome">
+
+                <img src="assets/profile.png" alt="Foto Profil" class="profile-avatar">
+
+                <div class="welcome-text">
+                    <h1>Hai, <span data-user-name>cantik</span>!</h1>
+                    <p>Yuk, mulai kebiasaan baikmu hari ini!</p>
+                </div>
+
+            </div>
+
+            <!-- HEADER ACTIONS -->
+            <div class="global-header-actions create-header-actions">
+                <button type="button" class="global-header-icon" id="notificationButton" aria-label="Notifikasi"
+                    title="Notifikasi">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <button type="button" class="global-header-icon" id="searchButton" aria-label="Pencarian"
+                    title="Pencarian">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <div class="global-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <time id="globalDate"></time>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD GRID -->
+        <div class="dashboard-grid">
+
+            <!-- KOLOM KIRI -->
+            <section class="dashboard-main">
+
+
+                <!-- RINGKASAN DAN TARGET -->
+                <div class="summary-row">
+
+                    <!-- RINGKASAN HARI INI -->
+                    <div class="dashboard-card">
+
+                        <h3 class="card-title">
+                            Ringkasan Hari Ini!
+                        </h3>
+
+                        <div class="summary-content">
+
+                            <div class="progress-ring">
+                                <span>60%</span>
+                            </div>
+
+                            <div class="summary-info">
+                                <h2>3 dari 5</h2>
+                                <p>Selesai Hari Ini</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TARGET HARIAN -->
+                    <div class="dashboard-card">
+
+                        <h3 class="card-title">
+                            Target Harian
+                        </h3>
+
+                        <!-- TARGET MINUM AIR -->
+                        <div class="goal-item">
+
+                            <div class="goal-icon">
+                                <i class="fa-solid fa-glass-water"></i>
+                            </div>
+
+                            <div class="goal-detail">
+                                <p>
+                                    Minum Air Putih
+                                    <span>1,5L / 2L</span>
+                                </p>
+
+                                <div class="goal-progress">
+                                    <div class="goal-progress-fill" style="width: 75%;">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <!-- TARGET OLAHRAGA -->
+                        <div class="goal-item">
+
+                            <div class="goal-icon">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+
+                            <div class="goal-detail">
+                                <p>
+                                    Lari Ringan
+                                    <span>4.280 / 6.000 langkah</span>
+                                </p>
+
+                                <div class="goal-progress">
+                                    <div class="goal-progress-fill" style="width: 71%;">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HABIT STREAK -->
+                <section class="streak-card">
+
+                    <img src="assets/Semangat.png" alt="Maskot SEHATI" class="streak-image">
+
+                    <div class="streak-info">
+
+                        <h2>4 Hari Streak</h2>
+
+                        <p>
+                            Keren! Kamu berhasil menjaga konsistensi
+                            kebiasaan sehatmu.
+                        </p>
+
+                        <a href="my-progress.html">
+                            Lihat Lebih Lanjut ›
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- AKTIVITAS PILIHAN -->
+                <section class="dashboard-card">
+
+                    <div class="activities-header">
+                        <h3 class="card-title">Aktivitas Pilihan</h3>
+
+                        <a href="rekomendasi.html">
+                            Lihat Semua Rekomendasi
+                        </a>
+                    </div>
+
+                    <!-- CAROUSEL AKTIVITAS -->
+                    <div class="activities-list">
+
+                        <!-- AKTIVITAS 1 -->
+                        <article class="activity-item">
+
+                            <div class="activity-image">
+                                <img src="assets/Minum.png" alt="Maskot minum air">
+                            </div>
+
+                            <div class="activity-info">
+                                <h3>Pantau Minum Air</h3>
+                                <p>Jaga tubuh tetap terhidrasi, ya!</p>
+
+                                <a href="my-habits.html" class="activity-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </article>
+
+                        <!-- AKTIVITAS 2 -->
+                        <article class="activity-item">
+
+                            <div class="activity-image">
+                                <img src="assets/Lari.png" alt="Maskot Olahraga">
+                            </div>
+
+                            <div class="activity-info">
+                                <h3>Olahraga Harian</h3>
+                                <p>Bergerak aktif untuk tubuh yang lebih sehat!</p>
+
+                                <a href="my-habits.html" class="activity-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </article>
+
+                        <!-- AKTIVITAS 3 -->
+                        <article class="activity-item">
+
+                            <div class="activity-image">
+                                <img src="assets/Tidur.png" alt="Maskot Tidur">
+                            </div>
+
+                            <div class="activity-info">
+                                <h3>Pantau Pola Tidur</h3>
+                                <p>Istirahat cukup untuk tubuh lebih segar!</p>
+
+                                <a href="my-habits.html" class="activity-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </article>
+
+                        <!-- AKTIVITAS 4 -->
+                        <article class="activity-item">
+
+                            <div class="activity-image">
+                                <img src="assets/Baca.png" alt="Maskot Membaca">
+                            </div>
+                            <div class="activity-info">
+                                <h3>Rutinitas Membaca</h3>
+                                <p>Jaga otak tetap aktif dan produktif!</p>
+
+                                <a href="my-habits.html" class="activity-arrow">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+            </section>
+
+            <!-- KOLOM KANAN -->
+            <aside class="dashboard-right">
+
+
+                <!-- JADWAL TARGET HARIAN -->
+                <section class="dashboard-card">
+
+                    <div class="schedule-heading">
+
+                        <h3 class="card-title">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            Target Harian
+                        </h3>
+
+                        <i class="fa-solid fa-circle-plus"></i>
+
+                    </div>
+
+
+                    <div class="schedule-list">
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot"></span>
+                            <span class="schedule-time">07.00</span>
+                            <span>Minum Air Putih</span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot"></span>
+                            <span class="schedule-time">08.00</span>
+                            <span>Sarapan</span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot"></span>
+                            <span class="schedule-time">16.30</span>
+                            <span>Olahraga Ringan</span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot"></span>
+                            <span class="schedule-time">19.00</span>
+                            <span>Membaca</span>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-dot"></span>
+                            <span class="schedule-time">21.00</span>
+                            <span>Skincare</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CHECKLIST HARI INI -->
+                <section class="dashboard-card">
+
+                    <h3 class="card-title">
+                        <i class="fa-regular fa-square-check"></i>
+                        Checklist Hari Ini
+                    </h3>
+
+
+                    <div class="checklist-list">
+
+                        <div class="checklist-item">
+                            <i class="fa-regular fa-circle"></i>
+                            <span>Minum Air Putih</span>
+                        </div>
+
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Sarapan</span>
+                        </div>
+
+                        <div class="checklist-item">
+                            <i class="fa-regular fa-circle"></i>
+                            <span>Lari Ringan</span>
+                        </div>
+
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Membaca</span>
+                        </div>
+
+                        <div class="checklist-item">
+                            <i class="fa-regular fa-circle"></i>
+                            <span>Tidur Tepat Waktu</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>

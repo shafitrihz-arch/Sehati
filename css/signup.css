@@ -1,0 +1,237 @@
+
+/* =========================
+   SIGN UP PAGE SEHATI
+========================= */
+
+.signup-page {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(110deg, #D65B9C, #F5B8DD);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BAGIAN MATA MASKOT */
+
+.signup-illustration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.signup-ground {
+    display: none;
+}
+
+.signup-mascot {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 165px;
+    object-fit: contain;
+    z-index: 2;
+}
+
+
+/* BAGIAN FORM */
+
+.signup-form-section {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px;
+    background: transparent;
+}
+
+.signup-decoration {
+    display: none;
+}
+
+.signup-form {
+    width: 100%;
+    max-width: 360px;
+    position: relative;
+    z-index: 4;
+}
+
+/* JUDUL */
+
+.signup-form h1 {
+    color: #48182F;
+    font-size: 27px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.signup-description,
+.signup-form label {
+    display: none;
+}
+
+/* INPUT */
+
+.signup-form input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 15px;
+    margin-bottom: 11px;
+    border: 1.3px solid #A83F68;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.15);
+    color: #48182F;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+}
+
+.signup-form input::placeholder {
+    color: #86536C;
+    font-style: italic;
+}
+
+.signup-form input:focus {
+    background: rgba(255,255,255,0.35);
+    border-color: #743F50;
+}
+
+/* TOMBOL SOSIAL */
+
+.signup-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.signup-social button {
+    flex: 1;
+    height: 40px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.social-facebook {
+    background: #477BC8;
+}
+
+.social-google {
+    background: #ED6658;
+}
+
+/* TOMBOL SIGN UP */
+
+.signup-button {
+    width: 100%;
+    height: 42px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #A83F68, #BB5684);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* LINK SIGN IN */
+
+.signin-link {
+    margin-top: 12px;
+    text-align: center;
+    color: #86536C;
+    font-size: 12px;
+}
+
+.signin-link a {
+    color: #48182F;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .signup-mascot {
+        width:300px;
+        height: 160px;
+        top: 20px;
+        object-fit: contain;
+    }
+
+    .signup-form-section {
+        padding-top: 155px;
+    }
+
+    .signup-form {
+        width: 100%;
+        max-width: 330px;
+        position: relative;
+        z-index: 4;
+        margin-top: 100px;
+    }
+
+}
+
+
+/* SOCIAL LOGIN */
+
+.signup-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.signup-social button {
+    flex: 1;
+    height: 35px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.social-facebook {
+    background: #477BC8;
+}
+
+.social-google {
+    background: #ED6658;
+}
+
+/* FIX POSISI FORM SIGN UP */
+
+.signup-form-section .signup-form {
+    transform: translateY(100px) !important;
+}
+
+/* FIX UKURAN MATA MASKOT SIGN UP */
+
+.signup-page .signup-illustration .signup-mascot {
+    width: 450px !important;
+    height: 230px !important;
+    max-width: none !important;
+    object-fit: contain !important;
+}

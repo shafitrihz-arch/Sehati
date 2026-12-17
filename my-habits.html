@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SEHATI | My Habits</title>
+
+  <!-- GLOBAL CSS -->
+  <link rel="stylesheet" href="css/global.css">
+
+  <!-- MY HABITS CSS -->
+  <link rel="stylesheet" href="css/my-habits.css">
+
+  <!-- SIDEBAR CSS -->
+  <link rel="stylesheet" href="css/sidebar.css">
+
+  <!-- FONT AWESOME ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <script src="js/global.js" defer></script>
+  <script src="js/my-habits.js" defer></script>
+
+  <script src="js/theme.js"></script> <!-- tanpa defer -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/homepage.css"> <!-- css halaman masing-masing -->
+  <link rel="stylesheet" href="css/sidebar.css">
+  <link rel="stylesheet" href="css/dark-mode.css"> <!-- paling akhir; tidak perlu di profile.html -->
+</head>
+
+<body class="mh-body">
+
+  <!-- SIDEBAR SEHATI -->
+  <aside class="sidebar">
+
+    <!-- LOGO MASKOT -->
+    <a href="homepage.html" class="sidebar-logo">
+      <img src="assets/sihati.png" alt="SEHATI">
+    </a>
+
+    <!-- NAVIGASI -->
+    <nav class="sidebar-menu">
+
+      <a href="homepage.html" class="sidebar-link" title="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+
+      <a href="my-habits.html" class="sidebar-link active" title="My Habits" aria-current="page">
+        <i class="fa-solid fa-bars"></i>
+      </a>
+
+      <a href="my-progress.html" class="sidebar-link" title="My Progress">
+        <i class="fa-solid fa-chart-simple"></i>
+      </a>
+
+      <a href="create-habit.html" class="sidebar-link" title="Create Habit">
+        <i class="fa-solid fa-plus"></i>
+      </a>
+
+    </nav>
+
+    <!-- PEMISAH -->
+    <div class="sidebar-divider"></div>
+
+    <!-- PROFILE -->
+    <a href="profile.html" class="sidebar-link" title="Profile">
+      <i class="fa-solid fa-user"></i>
+    </a>
+
+    <a href="settings.html" class="sidebar-settings" title="Settings">
+      <i class="fa-solid fa-gear"></i>
+    </a>
+
+  </aside>
+
+  <!-- ============ ISI HALAMAN MY HABITS ============ -->
+  <main class="mh-main">
+
+
+    <!-- Kepala halaman -->
+    <header class="mh-header">
+
+      <!-- FOTO PROFIL -->
+      <img src="assets/profile.png" alt="Foto Profil" class="mh-header__foto" data-user-photo>
+
+      <!-- JUDUL DAN DESKRIPSI -->
+      <div class="mh-header__teks">
+
+        <h1 class="mh-header__judul">My Habits</h1>
+
+        <p class="mh-header__sub">
+          Kelola dan pantau kebiasaan sehatmu di sini!
+        </p>
+
+      </div>
+
+      <!-- HEADER ACTIONS -->
+      <div class="global-header-actions">
+        <button type="button" class="global-header-icon" id="notificationButton" aria-label="Notifikasi"
+          title="Notifikasi">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+
+        <button type="button" class="global-header-icon" id="searchButton" aria-label="Pencarian" title="Pencarian">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <div class="global-date">
+          <i class="fa-regular fa-calendar"></i>
+          <time id="globalDate"></time>
+        </div>
+      </div>
+
+    </header>
+
+
+    <!-- Tab periode -->
+    <div class="mh-tab" role="tablist" aria-label="Periode">
+      <button class="mh-tab__btn is-active" type="button" role="tab" aria-selected="true" data-periode="hari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>Hari Ini
+      </button>
+      <button class="mh-tab__btn" type="button" role="tab" aria-selected="false" data-periode="minggu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>Mingguan
+      </button>
+      <button class="mh-tab__btn" type="button" role="tab" aria-selected="false" data-periode="bulan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="3.5" y="5" width="17" height="15.5" rx="3.5" />
+          <path d="M3.5 10h17M8 3v4M16 3v4" />
+        </svg>Bulanan
+      </button>
+    </div>
+
+    <!-- Tiga kartu ringkasan -->
+    <section class="mh-ringkasan" aria-label="Ringkasan">
+
+      <article class="mh-kartu mh-progres">
+        <h2 class="mh-kartu__judul" id="mh-progres-judul">Progres Hari Ini</h2>
+        <div class="mh-progres__isi">
+          <div class="mh-cincin" id="mh-cincin" style="--mh-persen:60" role="img" aria-label="Progres 60 persen">
+            <span class="mh-cincin__angka" id="mh-cincin-angka">60%</span>
+          </div>
+          <div>
+            <p class="mh-progres__hitung" id="mh-progres-hitung">3 / 5 Habit</p>
+            <p class="mh-progres__ket">Selesai</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="mh-kartu mh-kutipan">
+        <img class="mh-kutipan__maskot" src="assets/maskot-minum.png" alt="Maskot Sehati sedang minum air">
+        <div class="mh-kutipan__teks">
+          <h2 class="mh-kutipan__judul" id="mh-kutipan-judul">Tetap Terhidrasi!</h2>
+          <p id="mh-kutipan-isi">Satu gelas lagi, tubuhmu pasti berterima kasih.</p>
+        </div>
+      </article>
+
+      <article class="mh-kartu mh-streak">
+        <h2 class="mh-kartu__judul">Streak Kebiasaan</h2>
+        <div class="mh-streak__isi">
+          <span class="mh-streak__ikon" aria-hidden="true">
+            <svg viewBox="0 0 48 56">
+              <path d="M24 2c2 10 14 16 14 31 0 10-7 17-14 17S10 43 10 34c0-6 3-10 6-13 0 6 3 8 5 8-2-9-1-19 3-27z"
+                fill="currentColor" />
+              <path d="M24 50c-5 0-8-4-8-8 0-5 4-7 6-11 2 4 10 6 10 12 0 4-4 7-8 7z" fill="#F6D5DF" />
+            </svg>
+          </span>
+          <div>
+            <p class="mh-streak__angka"><span id="mh-streak-angka">4</span> <small>Hari</small></p>
+            <p class="mh-streak__ket">Berturut-turut</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pencarian, filter, tombol tambah -->
+    <section class="mh-toolbar" aria-label="Cari dan filter">
+      <label class="mh-cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="m16 16 4.5 4.5" />
+        </svg>
+        <input id="mh-cari" type="search" placeholder="Cari kebiasaan..." autocomplete="off">
+      </label>
+      <div class="mh-filter" id="mh-filter" role="group" aria-label="Kategori">
+        <button class="mh-chip is-active" type="button" data-kat="Semua">Semua</button>
+        <button class="mh-chip" type="button" data-kat="Kesehatan">Kesehatan</button>
+        <button class="mh-chip" type="button" data-kat="Olahraga">Olahraga</button>
+        <button class="mh-chip" type="button" data-kat="Tidur">Tidur</button>
+        <button class="mh-chip" type="button" data-kat="Lainnya">Lainnya</button>
+      </div>
+      <button class="mh-tombol mh-tombol--utama" type="button" data-mh-buka="tambah">+ Tambah Kebiasaan</button>
+    </section>
+
+    <!-- Daftar kebiasaan + kalender -->
+    <section class="mh-utama" aria-label="Kebiasaan dan kalender">
+
+      <article class="mh-kartu mh-daftar">
+        <h2 class="mh-kartu__judul mh-kartu__judul--besar">Daftar Kebiasaan Hari Ini</h2>
+        <ul class="mh-daftar__list" id="mh-daftar"></ul>
+        <p class="mh-kosong" id="mh-kosong" hidden>Belum ada kebiasaan yang cocok. Coba ubah pencarian atau filternya.
+        </p>
+      </article>
+
+      <article class="mh-kartu mh-kalender">
+        <h2 class="mh-kartu__judul mh-kartu__judul--besar">Kalender Kebiasaan</h2>
+        <div class="mh-kalender__nav">
+          <button class="mh-bulat-btn" type="button" id="mh-bulan-sebelum" aria-label="Bulan sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m14.5 6-6 6 6 6" />
+            </svg>
+          </button>
+          <strong id="mh-bulan-teks">Desember 2026</strong>
+          <button class="mh-bulat-btn" type="button" id="mh-bulan-sesudah" aria-label="Bulan berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m9.5 6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="mh-kalender__grid" id="mh-kalender"></div>
+        <div class="mh-kal-detail" id="mh-kal-detail" aria-live="polite"></div>
+        <button class="mh-link" type="button" id="mh-reset">Atur ulang data</button>
+      </article>
+    </section>
+
+    <!-- Katalog aktivitas -->
+    <section class="mh-kartu mh-katalog" aria-labelledby="mh-katalog-judul">
+      <div class="mh-katalog__kepala">
+        <svg class="mh-katalog__ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7.5" height="7.5" rx="2" />
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" />
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" />
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" />
+        </svg>
+        <h2 id="mh-katalog-judul">Katalog Aktivitas</h2>
+        <span class="mh-katalog__garis" aria-hidden="true"></span>
+        <span id="mh-katalog-jumlah">19 pilihan kebiasaan</span>
+      </div>
+      <div class="mh-katalog__grid" id="mh-katalog"></div>
+    </section>
+  </main>
+
+  <!-- ============ DIALOG: CATAT ============ -->
+  <dialog class="mh-dialog" id="mh-dialog-catat">
+    <form method="dialog" id="mh-form-catat">
+      <h3 id="mh-catat-judul">Catat kebiasaan</h3>
+      <p class="mh-dialog__ket" id="mh-catat-ket"></p>
+      <label class="mh-field">
+        <span id="mh-catat-label">Jumlah</span>
+        <input type="number" id="mh-catat-nilai" min="0" step="any" required>
+      </label>
+      <div class="mh-dialog__aksi">
+        <button class="mh-tombol" type="button" data-mh-tutup>Batal</button>
+        <button class="mh-tombol mh-tombol--utama" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ DIALOG: TAMBAH ============ -->
+  <dialog class="mh-dialog" id="mh-dialog-tambah">
+    <form method="dialog" id="mh-form-tambah">
+      <h3>Tambah Kebiasaan</h3>
+      <label class="mh-field">
+        <span>Pilih aktivitas</span>
+        <select id="mh-tambah-pilih" required></select>
+      </label>
+      <label class="mh-field">
+        <span id="mh-tambah-label">Target harian</span>
+        <input type="number" id="mh-tambah-target" min="1" step="any" required>
+      </label>
+      <div class="mh-dialog__aksi">
+        <button class="mh-tombol" type="button" data-mh-tutup>Batal</button>
+        <button class="mh-tombol mh-tombol--utama" type="submit">Tambahkan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="mh-toast" id="mh-toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>

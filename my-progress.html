@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SEHATI | My Progress</title>
+
+    <!-- GLOBAL CSS -->
+    <link rel="stylesheet" href="css/global.css">
+
+    <!-- SIDEBAR CSS -->
+    <link rel="stylesheet" href="css/sidebar.css">
+
+    <!-- MY PROGRESS CSS -->
+    <link rel="stylesheet" href="css/my-progress.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- GLOBAL JAVASCRIPT -->
+    <script src="js/global.js" defer></script>
+
+    <!-- MY PROGRESS JAVASCRIPT -->
+    <script src="js/my-progress.js" defer></script>
+
+    <script src="js/theme.js"></script> <!-- tanpa defer -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/homepage.css"> <!-- css halaman masing-masing -->
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dark-mode.css"> <!-- paling akhir; tidak perlu di profile.html -->
+</head>
+
+<body class="progress-body">
+
+    <!-- =====================================
+         SIDEBAR SEHATI
+         SAMA DENGAN HOMEPAGE
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <!-- LOGO MASKOT -->
+        <a href="homepage.html" class="sidebar-logo">
+            <img src="assets/sihati.png" alt="SEHATI">
+        </a>
+
+        <!-- NAVIGASI -->
+        <nav class="sidebar-menu">
+
+            <a href="homepage.html" class="sidebar-link" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="my-habits.html" class="sidebar-link" title="My Habits">
+                <i class="fa-solid fa-bars"></i>
+            </a>
+
+            <a href="my-progress.html" class="sidebar-link active" title="My Progress" aria-current="page">
+                <i class="fa-solid fa-chart-simple"></i>
+            </a>
+
+            <a href="create-habit.html" class="sidebar-link" title="Create Habit">
+                <i class="fa-solid fa-plus"></i>
+            </a>
+
+        </nav>
+
+        <!-- PEMISAH -->
+        <div class="sidebar-divider"></div>
+
+        <!-- PROFILE -->
+        <a href="profile.html" class="sidebar-link" title="Profile">
+            <i class="fa-solid fa-user"></i>
+        </a>
+
+        <!-- SETTINGS -->
+        <a href="settings.html" class="sidebar-settings" title="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </a>
+
+    </aside>
+
+
+    <!-- =====================================
+         MY PROGRESS CONTENT
+    ====================================== -->
+
+    <main class="progress-content">
+
+
+        <!-- =================================
+             HEADER PROGRESS
+        ================================== -->
+
+        <header class="progress-header">
+
+            <!-- FOTO DAN SAPAAN -->
+            <div class="progress-welcome">
+
+                <img src="assets/profile.png" alt="Foto Profil" class="progress-avatar" data-user-photo>
+
+                <div class="progress-welcome-text">
+
+                    <h1>
+                        Progress Harian
+                    </h1>
+
+                    <p>
+                        Yuk, mulai kebiasaan baikmu hari ini!
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- HEADER ACTIONS -->
+            <div class="global-header-actions create-header-actions">
+                <button type="button" class="global-header-icon" id="notificationButton" aria-label="Notifikasi"
+                    title="Notifikasi">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <button type="button" class="global-header-icon" id="searchButton" aria-label="Pencarian"
+                    title="Pencarian">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <div class="global-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <time id="globalDate"></time>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             GRID UTAMA
+        ================================== -->
+
+        <div class="progress-grid">
+
+
+            <!-- =================================
+                 KOLOM KIRI
+            ================================== -->
+
+            <section class="progress-main">
+
+
+                <!-- KALENDER MINGGUAN -->
+                <section class="progress-weekly-calendar">
+
+                    <div class="weekly-calendar-list" id="weeklyCalendar">
+
+                        <div class="calendar-day">
+                            <span>Sen</span>
+                            <div class="calendar-date">
+                                <span>1</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span>Sel</span>
+                            <div class="calendar-date">
+                                <span>2</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span>Rab</span>
+                            <div class="calendar-date">
+                                <span>3</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day active">
+                            <span>Kam</span>
+                            <div class="calendar-date">
+                                <span>4</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span>Jum</span>
+                            <div class="calendar-date">
+                                <span>5</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span>Sab</span>
+                            <div class="calendar-date">
+                                <span>6</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span>Min</span>
+                            <div class="calendar-date">
+                                <span>7</span>
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CATATAN MINGGUAN -->
+                <section class="progress-note-card">
+
+                    <h2 class="sr-only">
+                        Catatan Minggu Ini
+                    </h2>
+
+                    <textarea id="weeklyNote" placeholder="Catatan Minggu Ini..."
+                        aria-label="Catatan Minggu Ini"></textarea>
+
+                    <div class="progress-note-actions">
+
+                        <div class="note-attachment-actions">
+
+                            <button type="button" id="attachNoteButton" title="Lampirkan file"
+                                aria-label="Lampirkan file">
+
+                                <i class="fa-solid fa-paperclip"></i>
+
+                            </button>
+
+                            <button type="button" id="cameraNoteButton" title="Tambahkan foto"
+                                aria-label="Tambahkan foto">
+
+                                <i class="fa-solid fa-camera"></i>
+
+                            </button>
+
+                        </div>
+
+                        <button type="button" id="saveNoteButton" title="Simpan catatan" aria-label="Simpan catatan">
+
+                            <i class="fa-solid fa-arrow-up"></i>
+
+                        </button>
+
+                    </div>
+
+                    <input type="file" id="noteAttachment" hidden>
+
+                    <input type="file" id="noteCamera" accept="image/*" capture="environment" hidden>
+
+                </section>
+
+
+                <!-- KARTU MOTIVASI -->
+                <section class="progress-motivation-card">
+
+                    <div class="motivation-image">
+
+                        <img src="assets/Semangat.png" alt="Maskot penyemangat SEHATI">
+
+                    </div>
+
+                    <div class="motivation-text">
+
+                        <h2>Kamu Hebat!</h2>
+
+                        <p>
+                            Konsisten sedikit demi sedikit
+                            sudah membawa perubahan.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     PROGRESS MINUM AIR
+                ================================== -->
+
+                <section class="water-progress-card">
+
+                    <div class="water-progress-icon">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+
+                    <div class="water-progress-content">
+
+                        <div class="water-progress-heading">
+
+                            <h2>Minum Air Putih</h2>
+
+                            <span id="waterProgressText">
+                                6/8 Gelas
+                            </span>
+
+                        </div>
+
+                        <div class="water-progress-track" id="waterProgressTrack" role="progressbar"
+                            aria-label="Progres minum air" aria-valuemin="0" aria-valuemax="8" aria-valuenow="6">
+
+                            <div class="water-progress-fill" id="waterProgressFill">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <span class="water-progress-percentage" id="waterProgressPercentage">
+                        75%
+                    </span>
+
+                </section>
+
+
+                <!-- =================================
+                     RINGKASAN KEBIASAAN
+                ================================== -->
+
+                <section class="habit-mini-summary">
+
+                    <!-- MINUM AIR -->
+                    <article class="habit-mini-card">
+
+                        <i class="fa-solid fa-droplet"></i>
+
+                        <div>
+                            <h3>Minum Air</h3>
+                            <span>75%</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- LARI RINGAN -->
+                    <article class="habit-mini-card">
+
+                        <i class="fa-solid fa-person-running"></i>
+
+                        <div>
+                            <h3>Lari Ringan</h3>
+                            <span>70%</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- POLA TIDUR -->
+                    <article class="habit-mini-card">
+
+                        <i class="fa-solid fa-moon"></i>
+
+                        <div>
+                            <h3>Pola Tidur</h3>
+                            <span>85%</span>
+                        </div>
+
+                    </article>
+
+
+                    <!-- MEMBACA -->
+                    <article class="habit-mini-card">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <div>
+                            <h3>Membaca</h3>
+                            <span>60%</span>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+            </section>
+
+
+            <!-- =================================
+                 KOLOM KANAN
+            ================================== -->
+
+            <aside class="progress-right">
+
+
+                <!-- =================================
+                     STREAK CARD
+                ================================== -->
+
+                <section class="progress-streak-card">
+
+                    <div class="streak-mascot">
+
+                        <img src="assets/Semangat.png" alt="Maskot SEHATI">
+
+                    </div>
+
+                    <div class="streak-information">
+
+                        <h2 id="streakCount">
+                            4 Hari Streak
+                        </h2>
+
+                        <p>
+                            Keren! Kamu berhasil
+                            menjaga konsistensi.
+                        </p>
+
+                    </div>
+
+
+                    <!-- STREAK MINGGUAN -->
+                    <div class="streak-week">
+
+                        <div class="streak-day completed">
+                            <span>Sen</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="streak-day completed">
+                            <span>Sel</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="streak-day completed">
+                            <span>Rab</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="streak-day completed">
+                            <span>Kam</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="streak-day">
+                            <span>Jum</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="streak-day">
+                            <span>Sab</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                        <div class="streak-day">
+                            <span>Min</span>
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     GRAFIK TREN MINGGUAN
+                ================================== -->
+
+                <section class="progress-trend-card">
+
+                    <div class="progress-card-heading">
+
+                        <h2>
+                            Tren Mingguan
+                            <i class="fa-solid fa-circle-info" title="Perkembangan kebiasaan mingguan"></i>
+                        </h2>
+
+                    </div>
+
+                    <div class="weekly-trend-chart" id="weeklyTrendChart" role="img" aria-label="Grafik tren mingguan">
+
+                        <!-- Grafik akan dibuat dengan JavaScript -->
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     RATA-RATA PENCAPAIAN
+                ================================== -->
+
+                <section class="progress-average-card">
+
+                    <div class="progress-card-heading">
+
+                        <h2>Rata-rata Pencapaian</h2>
+
+                    </div>
+
+
+                    <div class="average-content">
+
+                        <!-- DONUT CHART -->
+                        <div class="average-donut" id="averageDonut" role="img"
+                            aria-label="Diagram rata-rata pencapaian">
+
+                            <span id="averageDonutValue">
+                                70%
+                            </span>
+
+                        </div>
+
+
+                        <!-- LEGENDA -->
+                        <div class="average-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-dot water"></span>
+                                <span>Minum Air</span>
+                                <strong>70%</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot sport"></span>
+                                <span>Olahraga</span>
+                                <strong>70%</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot sleep"></span>
+                                <span>Pola Tidur</span>
+                                <strong>70%</strong>
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-dot reading"></span>
+                                <span>Membaca</span>
+                                <strong>70%</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
