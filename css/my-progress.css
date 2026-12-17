@@ -15,8 +15,6 @@
     --mp-water: #4dabff;
     --mp-shadow: 0 8px 20px rgba(176, 63, 108, .2), inset 0 1px 0 rgba(255, 255, 255, .7);
     --mp-ease: cubic-bezier(.22, .9, .3, 1);
-    --mp-sidebar-offset: 0px;
-    --mp-sidebar-bottom: 0px;
 }
 
 .progress-body .sr-only {
@@ -233,3 +231,20 @@
 @media (prefers-reduced-motion: reduce) {
     .progress-content *, .progress-content *::before { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+.progress-content {
+    gap: 24px;
+    padding: clamp(20px, 2.4vw, 36px);
+    padding-left: calc(var(--mp-sidebar-offset, 0px) + clamp(20px, 2.6vw, 40px));
+    padding-bottom: calc(var(--mp-sidebar-bottom, 0px) + 28px);
+}
+
+.progress-header { gap: 18px; }
+.progress-welcome { gap: 18px; }
+.progress-grid { gap: clamp(18px, 2vw, 30px); }
+.progress-main, .progress-right { gap: 20px; }
+
+/* Maskot kartu motivasi menonjol ke atas, cukup diberi ruang sebesar itu */
+.progress-motivation-card { margin-top: 22px; }
+
+@media (max-width: 1000px) { .progress-grid { grid-template-columns: 1fr; } }

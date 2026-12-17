@@ -360,3 +360,66 @@ body:has(.landing-page) {
         display: none;
     }
 }
+
+/* =========================================================
+   LANDING: hati di bawah (hanya mata yang terlihat),
+   teks + tombol di tengah.
+   Ganti nama class di bawah dengan class di landing.html Anda:
+     .landing         -> pembungkus seluruh halaman
+     .landing-content -> judul + deskripsi + tombol
+     .landing-buttons -> pembungkus tombol Sign In / Sign Up
+     .landing-mascot  -> pembungkus hati (dan mata, jika terpisah)
+   ========================================================= */
+
+.landing {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;        /* teks + tombol berada di tengah */
+    min-height: 100vh;
+    min-height: 100svh;             /* tepat di layar HP (bar browser diperhitungkan) */
+    padding: 24px 20px 28svh;       /* ruang bawah untuk hati yang mengintip */
+    overflow: hidden;               /* bagian hati yang keluar layar tidak membuat scroll */
+    text-align: center;
+}
+
+.landing-content {
+    position: relative;
+    z-index: 2;                     /* selalu di atas hati */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.landing-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+/* Hati menempel di dasar layar, sebagian besar badannya turun ke luar layar */
+.landing-mascot {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    z-index: 1;
+    width: min(90vw, 380px);
+    transform: translate(-50%, 60%);   /* ubah 60% untuk menaik/turunkan hati */
+    pointer-events: none;
+    animation: landingHeartRise 1s cubic-bezier(.22, .9, .3, 1) both;
+}
+.landing-mascot img { display: block; width: 100%; height: auto; }
+
+@keyframes landingHeartRise {
+    from { transform: translate(-50%, 110%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-mascot { animation: none; }
+}
