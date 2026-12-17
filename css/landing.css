@@ -4,7 +4,7 @@
    Catatan: global.css sudah tersedia.
    ===================================================== */
 
-/* FONT (hapus baris ini jika sudah di-import di global.css) */
+
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap");
 
 
@@ -361,65 +361,26 @@ body:has(.landing-page) {
     }
 }
 
-/* =========================================================
-   LANDING: hati di bawah (hanya mata yang terlihat),
-   teks + tombol di tengah.
-   Ganti nama class di bawah dengan class di landing.html Anda:
-     .landing         -> pembungkus seluruh halaman
-     .landing-content -> judul + deskripsi + tombol
-     .landing-buttons -> pembungkus tombol Sign In / Sign Up
-     .landing-mascot  -> pembungkus hati (dan mata, jika terpisah)
-   ========================================================= */
 
-.landing {
-    position: relative;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;        /* teks + tombol berada di tengah */
-    min-height: 100vh;
-    min-height: 100svh;             /* tepat di layar HP (bar browser diperhitungkan) */
-    padding: 24px 20px 28svh;       /* ruang bawah untuk hati yang mengintip */
-    overflow: hidden;               /* bagian hati yang keluar layar tidak membuat scroll */
-    text-align: center;
-}
+/* =====================================================
+   HP: hati di dasar layar, hanya mata yang terlihat,
+   judul + deskripsi + tombol di tengah ruang di atasnya
+   ===================================================== */
+@media (max-width: 700px) {
+    .landing-page {
+        /* baris 1 = konten (mengisi sisa layar), baris 2 = maskot di dasar */
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
 
-.landing-content {
-    position: relative;
-    z-index: 2;                     /* selalu di atas hati */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    max-width: 420px;
-}
+    .landing-content {
+        align-self: center;          /* konten di tengah sisa ruang */
+        padding-top: 0;
+        padding-bottom: clamp(8px, 2vh, 24px);
+    }
 
-.landing-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-}
-
-/* Hati menempel di dasar layar, sebagian besar badannya turun ke luar layar */
-.landing-mascot {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    z-index: 1;
-    width: min(90vw, 380px);
-    transform: translate(-50%, 60%);   /* ubah 60% untuk menaik/turunkan hati */
-    pointer-events: none;
-    animation: landingHeartRise 1s cubic-bezier(.22, .9, .3, 1) both;
-}
-.landing-mascot img { display: block; width: 100%; height: auto; }
-
-@keyframes landingHeartRise {
-    from { transform: translate(-50%, 110%); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .landing-mascot { animation: none; }
+    .landing-mascot {
+        --peek: 34;                  /* seberapa banyak hati yang terlihat. Naikkan = lebih banyak */
+        height: calc(var(--peek) * var(--u));
+        margin-top: 0;               /* tidak lagi menyelip di belakang tombol */
+    }
 }
